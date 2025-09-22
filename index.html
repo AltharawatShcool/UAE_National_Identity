@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة الثروات الوطنية - الإمارات العربية المتحدة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'uae-red': '#EF233C',
+                        'uae-green': '#00732F',
+                        'uae-black': '#000000',
+                        'uae-white': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 20px rgba(0, 0, 0, 0.1)',
+                        'custom-hover': '0 10px 25px rgba(0, 0, 0, 0.15)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        };
+
+        // تفعيل الوضع الداكن
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .section-animation {
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+        }
+
+        .section-animation.hidden-section {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #333;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #666;
+        }
+
+        /* UAE flag colors */
+        .uae-flag-red {
+            background-color: #EF233C;
+        }
+
+        .uae-flag-green {
+            background-color: #00732F;
+        }
+
+        .uae-flag-white {
+            background-color: #FFFFFF;
+        }
+
+        .uae-flag-black {
+            background-color: #000000;
+        }
+
+        /* استبدل هذا الرابط بصورة الخلفية الخاصة بك */
+        .hero-bg {
+            background-image: url('https://www2.0zz0.com/2025/05/17/20/148104104.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-bg {
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .card-bg:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-bg:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-img {
+            transition: transform 0.5s ease;
+        }
+
+        .contact-icon {
+            transition: all 0.3s ease;
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.2);
+            color: #00732F;
+        }
+
+        .dark .contact-icon:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #00732F;
+            transition: width 0.3s ease;
+        }
+
+        .dark .nav-link::after {
+            background-color: #FFFFFF;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #00732F;
+        }
+
+        .dark .nav-link:hover {
+            color: #FFFFFF;
+        }
+
+        .logo-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.05);
+            }
+        }
+
+        .btn-hover {
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .btn-hover:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+    <!-- الهيدر والشعار -->
+    <header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <!-- استبدل هنا بصورة الشعار الخاصة بك -->
+                <div class="mr-3 w-14 h-14 overflow-hidden rounded-full border-2 border-uae-green dark:border-white shadow-md">
+                    <!-- يمكنك استبدال السطر التالي بعلامة img الخاصة بك -->
+                    <img src="https://www2.0zz0.com/2025/05/17/19/811057463.jpeg" alt="شعار مدرسة الثروات الوطنيه الخاصه" class="w-full h-full object-cover">
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold text-uae-green dark:text-uae-white">مدرسة الثروات الوطنية</h1>
+            </div>
+            <button id="menuToggle" class="md:hidden text-gray-600 dark:text-gray-300 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            <nav id="mainNav" class="hidden md:block">
+                <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6 md:space-x-reverse">
+                    <li><a href="#home" class="nav-link px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">الرئيسية</a>
+                    </li>
+                    <li><a href="#sections"
+                            class="nav-link px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">المحتويات</a></li>
+                    <li><a href="#about"
+                            class="nav-link px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">عن التطبيق</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- القائمة المنسدلة للموبايل -->
+        <div id="mobileMenu"
+            class="hidden md:hidden bg-white dark:bg-gray-800 shadow-md absolute w-full border-t dark:border-gray-700">
+            <ul class="container mx-auto px-4 py-3 space-y-3">
+                <li><a href="#home" class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">الرئيسية</a>
+                </li>
+                <li><a href="#sections"
+                        class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">المحتويات</a></li>
+                <li><a href="#about" class="block px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-300">عن
+                        التطبيق</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <main>
+        <!-- صفحة الترحيب - قم بتغيير الصورة الرئيسية في CSS أعلاه (hero-bg) -->
+        <section id="home" class="min-h-screen flex items-center justify-center hero-bg">
+            <div class="container mx-auto text-center hero-content p-4">
+                <div class="mb-10 flex justify-center">
+                    <!-- استبدل هنا بشعار الدولة الخاص بك -->
+                    <div class="w-32 h-32 md:w-40 md:h-40 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center p-2 border-2 border-white/50 shadow-lg logo-pulse overflow-hidden">
+                        <!-- يمكنك استبدال السطر التالي بعلامة img الخاصة بك -->
+                        <img src="https://www2.0zz0.com/2025/05/17/19/653397286.png" alt="شعار دولة الإمارات" class="w-full h-full object-cover rounded-full">
+                    </div>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white drop-shadow-lg">الإمارات العربية المتحدة</h1>
+                <p class="text-xl md:text-2xl mb-10 text-gray-100 drop-shadow">رحلة في تاريخ وثقافة ومستقبل الإمارات</p>
+                <div class="animate-bounce">
+                    <a href="#sections"
+                        class="inline-block bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 shadow-lg border border-white/50 btn-hover">
+                        <span class="mr-2">استكشف المحتوى</span>
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المحتويات -->
+        <section id="sections" class="py-16 px-4 bg-white dark:bg-gray-800">
+            <div class="container mx-auto">
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">محتويات التطبيق</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300">تعرف على تاريخ وثقافة دولة الإمارات العربية المتحدة من خلال هذه الأقسام المتنوعة</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                    <!-- بطاقة 1 -->
+                    <div data-section="founders"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/19/813263943.jpeg" 
+                                alt="مؤسسي الإمارات" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">نبذة عن مؤسسي الإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">تعرف على الشخصيات التاريخية التي أسست دولة
+                                الإمارات العربية المتحدة وقصة الاتحاد.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 2 -->
+                    <div data-section="identity"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/19/523597008.jpg" 
+                                alt="الهوية الوطنية" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">الهوية الوطنية للإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">استكشف ملامح الهوية الوطنية الإماراتية
+                                وخصائصها المميزة.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 3 -->
+                    <div data-section="stories"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/19/888022686.jpg" 
+                                alt="قصص عن ماضي الإمارات" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">قصص عن ماضي الإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">قصص شيقة ومثيرة عن ماضي دولة الإمارات والحياة
+                                قديماً قبل الاتحاد.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 4 -->
+                    <div data-section="flag"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/19/310726810.png" 
+                                alt="علم الإمارات" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">علم الإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">تعرف على تاريخ علم الإمارات ودلالات ألوانه
+                                وأهميته الوطنية.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 5 -->
+                    <div data-section="clothing"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/19/902276680.jpg" 
+                                alt="اللباس التقليدي" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">اللباس التقليدي</h3>
+                            <p class="text-gray-600 dark:text-gray-300">تعرف على الملابس التقليدية للرجال والنساء في
+                                الإمارات وأهميتها الثقافية.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 6 -->
+                    <div data-section="food"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/952365831.jpg" 
+                                alt="الأكلات الإماراتية" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">الأكلات الإماراتية</h3>
+                            <p class="text-gray-600 dark:text-gray-300">استكشف أشهر الأطباق والمأكولات التقليدية في
+                                المطبخ الإماراتي.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 7 -->
+                    <div data-section="values"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/848629496.jpg" 
+                                alt="القيم الإماراتية" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">القيم الإماراتية</h3>
+                            <p class="text-gray-600 dark:text-gray-300">استعراض للقيم والمبادئ التي يتمسك بها المجتمع
+                                الإماراتي.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 8 -->
+                    <div data-section="zayed-day"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/416467243.jpg" 
+                                alt="يوم زايد للعمل الإنساني" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">يوم زايد للعمل الإنساني</h3>
+                            <p class="text-gray-600 dark:text-gray-300">نبذة عن يوم زايد للعمل الإنساني وأهميته في
+                                ترسيخ قيم العطاء في المجتمع.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 9 -->
+                    <div data-section="emirati"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/999456623.png" 
+                                alt="أنا إماراتي" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">من أنا؟ أنا إماراتي</h3>
+                            <p class="text-gray-600 dark:text-gray-300">استكشاف لهوية المواطن الإماراتي وخصائصه المميزة
+                                في المجتمع.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 10 -->
+                    <div data-section="uae-story"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/148830369.jpg" 
+                                alt="قصة علي الإمارات" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">قصة علي الإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">قصة طفل إماراتي يكتشف تاريخ بلاده ويتعلم عن
+                                تراثها الغني.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 11 -->
+                    <div data-section="history"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/403716337.jpg" 
+                                alt="تاريخ الإمارات" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">رحلة في تاريخ الإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">استعراض لتاريخ دولة الإمارات منذ ما قبل الاتحاد
+                                وحتى يومنا هذا.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 12 -->
+                    <div data-section="zayed-hearts"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/349518079.jpeg" 
+                                alt="زايد في قلوبنا" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">زايد في قلوبنا</h3>
+                            <p class="text-gray-600 dark:text-gray-300">نبذة عن الشيخ زايد رحمه الله وإنجازاته ومكانته
+                                في قلوب الإماراتيين.</p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 13 -->
+                    <div data-section="love-uae"
+                        class="section-card bg-gray-50 dark:bg-gray-700 rounded-xl shadow-custom hover:shadow-custom-hover transition-all duration-300 cursor-pointer card-bg">
+                        <div class="h-52 overflow-hidden">
+                            <!-- استبدل الصورة هنا إذا أردت -->
+                            <img src="https://www2.0zz0.com/2025/05/17/20/295784971.jpg" 
+                                alt="حب الإمارات" 
+                                class="w-full h-full object-cover card-img">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-3">حب الإمارات</h3>
+                            <p class="text-gray-600 dark:text-gray-300">مقالات ومشاعر حول حب الوطن والانتماء لدولة
+                                الإمارات العربية المتحدة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- محتوى القسم المختار -->
+        <section id="content-section" class="py-16 px-4 bg-gray-100 dark:bg-gray-900 hidden">
+            <div class="container mx-auto">
+                <button id="backButton"
+                    class="mb-8 bg-uae-green hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg inline-flex items-center transition-colors duration-300 shadow-md">
+                    <i class="fas fa-arrow-right ml-2"></i>
+                    <span>العودة للمحتويات</span>
+                </button>
+                <div id="section-content" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8">
+                    <!-- محتوى القسم سيتم تحميله هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- عن التطبيق -->
+        <section id="about" class="py-16 px-4 bg-gray-100 dark:bg-gray-900">
+            <div class="container mx-auto">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">عن التطبيق</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300">نبذة عن الهدف من تطوير هذا التطبيق التعليمي</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8 max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/3">
+                            <!-- استبدل هنا بصورة لوجو المدرسة -->
+                            <div class="rounded-xl overflow-hidden shadow-md mb-4">
+                                <img src="https://www2.0zz0.com/2025/05/17/20/963032781.jpg" alt="شعار مدرسة الثروات الوطنية" class="w-full h-auto">
+                            </div>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-lg mb-4 leading-relaxed">تم تطوير هذا التطبيق التعليمي بواسطة مدرسة الثروات الوطنية بهدف تعريف
+                                الطلاب والزوار بتاريخ دولة الإمارات العربية المتحدة وثقافتها وقيمها.</p>
+                            <p class="text-lg mb-4 leading-relaxed">يعرض التطبيق معلومات ثرية عن الإمارات من خلال 13 قسماً متنوعاً تغطي جوانب
+                                مختلفة من تاريخ وثقافة وهوية الدولة.</p>
+                            <p class="text-lg leading-relaxed">نأمل أن يساهم هذا التطبيق في تعزيز الهوية الوطنية وتعميق الانتماء للوطن
+                                والفخر بإرث الإمارات العربية المتحدة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="bg-uae-green text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0 text-center md:text-right">
+                    <div class="flex items-center justify-center md:justify-start mb-4">
+                        <!-- استبدل هنا بصورة الشعار الخاصة بك -->
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-3 shadow-md border-2 border-white">
+                            <img src="https://www2.0zz0.com/2025/05/17/20/383044957.jpeg" alt="شعار مدرسة الثروات الوطنية" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold">مدرسة الثروات الوطنيه الخاصة</h3>
+                    </div>
+                    <p class="max-w-md mx-auto md:mr-0 md:ml-auto">تطبيق تعليمي عن دولة الإمارات العربية المتحدة، يهدف إلى تعزيز الهوية الوطنية والفخر بالإرث الإماراتي</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl shadow-md">
+                    <h4 class="text-lg font-bold mb-4 text-center">تواصل معنا</h4>
+                    <div class="space-y-4 text-center md:text-right">
+                        <div class="flex items-center justify-center md:justify-start space-x-reverse space-x-3">
+                            <i class="fas fa-phone-alt"></i>
+                            <span dir="ltr">+971 54 383 7551 </span>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start space-x-reverse space-x-3">
+                            <i class="fab fa-whatsapp"></i>
+                            <span dir="ltr">+971 54 383 7551</span>
+                        </div>
+                        <div class="flex justify-center md:justify-start space-x-6 space-x-reverse mt-4">
+                            <a href="#" class="contact-icon hover:text-gray-300 transition-colors duration-300">
+
+                                
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-white/20 text-center">
+                <p>تم التطوير من قبل المهندس حسين نقد ------ جميع الحقوق محفوظه لمدرسه الثروات الوطنيه الخاصة &copy; </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات المحتوى لكل قسم
+        const sectionsContent = {
+            "founders": {
+                title: "نبذة عن مؤسسي الإمارات",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الشيخ زايد بن سلطان آل نهيان</h3>
+                        <p class="mb-4">ولد الشيخ زايد في أبوظبي عام 1918، وأصبح حاكماً لإمارة أبوظبي في عام 1966. كان له الدور الأكبر في تأسيس دولة الإمارات العربية المتحدة عام 1971، وأصبح أول رئيس للدولة.</p>
+                        <p class="mb-4">عُرف الشيخ زايد بحكمته وبُعد نظره، وحرصه على توحيد الإمارات في دولة واحدة قوية. كرّس حياته لتطوير بلاده ورفع مستوى معيشة شعبه، واهتم بالتعليم والصحة والبنية التحتية.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الشيخ راشد بن سعيد آل مكتوم</h3>
+                        <p class="mb-4">تولى الشيخ راشد حكم إمارة دبي عام 1958، وكان من المؤسسين الرئيسيين للاتحاد. عُرف بإدارته الحكيمة وقيادته لنهضة دبي الاقتصادية.</p>
+                        <p class="mb-4">قاد الشيخ راشد نهضة دبي من خلال حفر خور دبي وتطوير الموانئ والتجارة، وكان نائباً لرئيس الدولة ورئيساً للوزراء بعد قيام الاتحاد.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">حكام الإمارات المؤسسون</h3>
+                        <p class="mb-4">إلى جانب الشيخ زايد والشيخ راشد، ساهم في تأسيس الدولة حكام الإمارات الخمس الأخرى:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li>الشيخ خالد بن محمد القاسمي (الشارقة)</li>
+                            <li>الشيخ راشد بن حميد النعيمي (عجمان)</li>
+                            <li>الشيخ حمد بن محمد الشرقي (الفجيرة)</li>
+                            <li>الشيخ أحمد بن راشد المعلا (أم القيوين)</li>
+                            <li>الشيخ صقر بن محمد القاسمي (رأس الخيمة التي انضمت في عام 1972)</li>
+                        </ul>
+                        <p>اجتمع هؤلاء القادة في 18 فبراير 1968 في دبي ووضعوا اللبنة الأولى للاتحاد، ثم أعلنوا قيام دولة الإمارات العربية المتحدة في 2 ديسمبر 1971.</p>
+                    </div>
+                `
+            },
+            "identity": {
+                title: "الهوية الوطنية للإمارات",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">مفهوم الهوية الوطنية</h3>
+                        <p class="mb-4">الهوية الوطنية الإماراتية هي مجموعة الخصائص والسمات التي تميز شعب الإمارات وتعبر عن انتمائهم وولائهم للوطن. وهي تجمع بين الأصالة والمعاصرة، وتستمد جذورها من التراث العربي والإسلامي والخليجي.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">مكونات الهوية الوطنية الإماراتية</h3>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الدين الإسلامي:</strong> يمثل الإسلام ركناً أساسياً في الهوية الإماراتية، حيث يستمد المجتمع قيمه ومبادئه من التعاليم الإسلامية السمحة.</li>
+                            <li class="mb-2"><strong>اللغة العربية:</strong> هي اللغة الرسمية للدولة وتعد من المقومات الأساسية للهوية الوطنية.</li>
+                            <li class="mb-2"><strong>التراث والتقاليد:</strong> تشكل العادات والتقاليد المتوارثة جزءاً مهماً من الهوية الإماراتية، مثل الضيافة العربية والمجالس وفنون الفلكلور.</li>
+                            <li class="mb-2"><strong>التاريخ المشترك:</strong> تاريخ الإمارات الغني والمشترك يعزز الشعور بالانتماء للوطن.</li>
+                            <li class="mb-2"><strong>الرموز الوطنية:</strong> مثل العلم والنشيد الوطني وصقر الشعار.</li>
+                            <li class="mb-2"><strong>القيادة الرشيدة:</strong> الارتباط بالقيادة الرشيدة ونهجها في بناء الدولة الحديثة.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">تعزيز الهوية الوطنية</h3>
+                        <p class="mb-4">تعمل دولة الإمارات على تعزيز الهوية الوطنية من خلال عدة مبادرات:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>المناهج التعليمية:</strong> تضمين المناهج الدراسية بموضوعات تتعلق بتاريخ الإمارات وثقافتها.</li>
+                            <li class="mb-2"><strong>الفعاليات الوطنية:</strong> إقامة احتفالات اليوم الوطني ويوم العلم ويوم الشهيد.</li>
+                            <li class="mb-2"><strong>المتاحف والمراكز الثقافية:</strong> مثل متحف الاتحاد ومتحف اللوفر أبوظبي والمراكز الثقافية في مختلف الإمارات.</li>
+                            <li class="mb-2"><strong>مبادرة "عام زايد" و"عام التسامح":</strong> التي تركز على قيم المؤسسين وثوابت المجتمع الإماراتي.</li>
+                            <li class="mb-2"><strong>وسائل الإعلام:</strong> دور وسائل الإعلام في تعزيز الهوية الوطنية ونشر الوعي بها.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "stories": {
+                title: "قصص عن ماضي الإمارات",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">حياة البدو والترحال</h3>
+                        <p class="mb-4">كانت حياة البدو في الإمارات قديماً تعتمد على الترحال بحثاً عن الماء والكلأ. كانوا يقيمون بيوت الشعر التي يمكن نقلها بسهولة، وكانت تربية الإبل والأغنام مصدر رزقهم الرئيسي.</p>
+                        <p class="mb-4">كان للبدو نظامهم الاجتماعي الخاص القائم على القبيلة والشيخ، وكانت لهم عاداتهم في الضيافة وإكرام الضيف والاحتكام للشيخ عند النزاعات.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">قصة الغوص على اللؤلؤ</h3>
+                        <p class="mb-4">كان الغوص على اللؤلؤ من أهم المهن التي اشتهرت بها منطقة الخليج العربي، وكانت تجارة اللؤلؤ المصدر الرئيسي للدخل قبل اكتشاف النفط.</p>
+                        <p class="mb-4">كانت رحلات الغوص تستمر لعدة أشهر، ويخرج الرجال في سفن تسمى "البوم" إلى عرض البحر. كان الغواص يحبس أنفاسه ويغوص إلى أعماق البحر مستخدماً حجراً ثقيلاً يساعده على النزول بسرعة للبحث عن المحار الذي قد يحتوي على اللؤلؤ.</p>
+                        <p class="mb-4">كانت حياة الغواصين صعبة للغاية، مع مخاطر الغرق وهجمات أسماك القرش، وكانوا يتعرضون لمشاكل صحية عديدة بسبب الغوص المتكرر.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">قصة السفر والتجارة</h3>
+                        <p class="mb-4">اشتهر أهل الإمارات بالتجارة البحرية، وكانت سفنهم تبحر إلى الهند وشرق إفريقيا وجنوب آسيا لتبادل السلع.</p>
+                        <p class="mb-4">كانوا يصدرون التمور واللؤلؤ، ويستوردون الأخشاب والتوابل والأقمشة والأرز. ولعبت موانئ دبي والشارقة وأبوظبي دوراً تجارياً مهماً في المنطقة.</p>
+                        <p class="mb-4">تطلبت الرحلات البحرية التجارية الشجاعة والصبر والخبرة بالملاحة، وكان النوخذة (قائد السفينة) يحظى بمكانة عالية في المجتمع لخبرته ومعرفته بالبحر والنجوم.</p>
+                    </div>
+                `
+            },
+            "flag": {
+                title: "علم الإمارات",
+                content: `
+                    <div class="mb-6">
+                        <div class="flex justify-center mb-6">
+                            <div class="w-64 h-40 flex flex-col border border-gray-300 relative overflow-hidden shadow-md rounded-md">
+                                <div class="uae-flag-red h-1/4"></div>
+                                <div class="uae-flag-green h-1/4"></div>
+                                <div class="uae-flag-white h-1/4"></div>
+                                <div class="uae-flag-black h-1/4"></div>
+                                <div class="absolute top-0 right-0 bg-white h-40 w-16 border-r border-gray-300"></div>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">تاريخ علم الإمارات</h3>
+                        <p class="mb-4">تم تصميم علم دولة الإمارات العربية المتحدة بواسطة الشاب الإماراتي عبدالله محمد المعينة عام 1971، بعد إعلان قيام دولة الإمارات. وقد تم رفعه لأول مرة في 2 ديسمبر 1971 في دار الاتحاد بدبي، معلناً ميلاد الدولة الجديدة.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">مكونات العلم ودلالات ألوانه</h3>
+                        <p class="mb-4">يتكون علم الإمارات من أربعة ألوان رئيسية مرتبة أفقياً، مع العمود العمودي باللون الأبيض على يمين العلم. وتحمل ألوانه دلالات ومعاني خاصة:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>اللون الأحمر:</strong> في الجزء العلوي، ويرمز إلى التضحية والشجاعة والقوة.</li>
+                            <li class="mb-2"><strong>اللون الأخضر:</strong> في الشريط الثاني، ويرمز إلى النماء والازدهار والخير.</li>
+                            <li class="mb-2"><strong>اللون الأبيض:</strong> في الشريط الثالث وفي العمود العمودي على اليمين، ويرمز إلى السلام والتعايش والعطاء.</li>
+                            <li class="mb-2"><strong>اللون الأسود:</strong> في الشريط السفلي، ويرمز إلى قوة عزيمة شعب الإمارات وثباته.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">أهمية العلم في المجتمع الإماراتي</h3>
+                        <p class="mb-4">يحظى علم الإمارات بمكانة كبيرة في نفوس المواطنين، فهو رمز للوحدة الوطنية والسيادة والهوية. وتحرص الدولة على تعزيز احترام العلم من خلال:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>يوم العلم:</strong> يتم الاحتفال به في 3 نوفمبر من كل عام، وهو اليوم الذي تولى فيه صاحب السمو الشيخ خليفة بن زايد آل نهيان رئاسة الدولة.</li>
+                            <li class="mb-2"><strong>بروتوكول العلم:</strong> هناك قواعد صارمة لاحترام العلم ورفعه وتنكيسه وطيه.</li>
+                            <li class="mb-2"><strong>العلم في المباني الحكومية:</strong> يرفع العلم على جميع المباني الحكومية والمدارس.</li>
+                            <li class="mb-2"><strong>الاحتفالات الوطنية:</strong> يزين العلم المباني والشوارع خلال الاحتفالات الوطنية مثل اليوم الوطني.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "clothing": {
+                title: "اللباس التقليدي",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الزي التقليدي للرجال</h3>
+                        <p class="mb-4">يتكون الزي التقليدي للرجل الإماراتي من:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الكندورة (الدشداشة):</strong> ثوب فضفاض طويل يصل إلى الكاحلين، عادة ما يكون أبيض اللون في الصيف وداكناً في الشتاء. يتميز بياقته العالية المسماة "الطوق" التي غالباً ما تكون مطرزة.</li>
+                            <li class="mb-2"><strong>الغترة:</strong> قطعة قماش مربعة توضع على الرأس، وتكون بيضاء أو حمراء وبيضاء (مخططة).</li>
+                            <li class="mb-2"><strong>العقال:</strong> حبل أسود يوضع فوق الغترة لتثبيتها على الرأس.</li>
+                            <li class="mb-2"><strong>البشت:</strong> عباءة فاخرة توضع فوق الكندورة في المناسبات الرسمية والأعياد، وتكون عادة باللون البني أو الذهبي أو الأسود.</li>
+                            <li class="mb-2"><strong>الوزار:</strong> إزار يلبس تحت الكندورة.</li>
+                            <li class="mb-2"><strong>النعال:</strong> حذاء تقليدي مصنوع من الجلد.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الزي التقليدي للنساء</h3>
+                        <p class="mb-4">يتكون الزي التقليدي للمرأة الإماراتية من:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>العباية:</strong> ثوب أسود فضفاض طويل يغطي كامل الجسم.</li>
+                            <li class="mb-2"><strong>الشيلة:</strong> غطاء للرأس يكون عادة باللون الأسود.</li>
+                            <li class="mb-2"><strong>الكندورة (الثوب):</strong> فستان طويل مزخرف ومطرز بألوان زاهية يلبس تحت العباية.</li>
+                            <li class="mb-2"><strong>السروال:</strong> بنطال فضفاض يلبس تحت الكندورة.</li>
+                            <li class="mb-2"><strong>البرقع:</strong> قطعة قماش تقليدية تغطي الوجه، كانت شائعة في الماضي وتستخدمه كبار السن اليوم.</li>
+                            <li class="mb-2"><strong>الحلي والمجوهرات:</strong> مثل الخلاخيل والأساور والعقود، وغالباً ما تكون مصنوعة من الذهب.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">أهمية اللباس التقليدي في الهوية الإماراتية</h3>
+                        <p class="mb-4">يمثل اللباس التقليدي جزءاً مهماً من الهوية الوطنية الإماراتية للأسباب التالية:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الحفاظ على التراث:</strong> يعبر اللباس التقليدي عن تاريخ وتراث الإمارات وثقافتها.</li>
+                            <li class="mb-2"><strong>التكيف مع البيئة:</strong> تم تصميم هذه الملابس للتكيف مع البيئة الصحراوية الحارة في المنطقة.</li>
+                            <li class="mb-2"><strong>الوحدة الوطنية:</strong> يعزز ارتداء الزي التقليدي الشعور بالانتماء للوطن والهوية المشتركة.</li>
+                            <li class="mb-2"><strong>الاعتزاز بالهوية:</strong> يعبر الإماراتيون من خلال ارتداء الزي التقليدي عن اعتزازهم بثقافتهم وهويتهم.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "food": {
+                title: "الأكلات الإماراتية",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الأطباق الرئيسية</h3>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-3">
+                                <strong>المجبوس (الكبسة):</strong>
+                                <p>طبق شهير من الأرز المطهو مع اللحم (غالباً لحم الضأن أو الدجاج) والبهارات مثل الهيل والزعفران والقرفة. يعتبر من أشهر الأطباق الخليجية.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>البرياني:</strong>
+                                <p>أرز مطهو مع اللحم أو الدجاج أو السمك مع البهارات الهندية، ويعكس تأثير المطبخ الهندي على المطبخ الإماراتي.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>الهريس:</strong>
+                                <p>طبق مكون من القمح المطحون المطبوخ مع اللحم حتى يصبح ناعماً، ويقدم غالباً في شهر رمضان والمناسبات.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>المرقوقة:</strong>
+                                <p>طبق من العجين الرقيق يطبخ مع الخضار واللحم في مرقة غنية.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>السمك المملح (المالح):</strong>
+                                <p>سمك مملح ومجفف يعد من الأطباق التقليدية القديمة في المناطق الساحلية.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الحلويات والمشروبات</h3>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-3">
+                                <strong>اللقيمات:</strong>
+                                <p>كرات عجين مقلية ومغطاة بالعسل أو دبس التمر، تقدم عادة في رمضان.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>البثيث:</strong>
+                                <p>حلوى تصنع من دقيق القمح المحمص والتمر والسمن والبهارات.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>الرقاق:</strong>
+                                <p>عجينة رقيقة محشوة بالحلوى أو اللحم.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>القهوة العربية:</strong>
+                                <p>تقدم في الدلة مع الهيل، وهي رمز للضيافة الإماراتية.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>التمر:</strong>
+                                <p>يعتبر التمر من أهم المأكولات في الإمارات، ويوجد منه أنواع عديدة كالخلاص والبرحي والصقعي.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>العصيدة:</strong>
+                                <p>حلوى دافئة تصنع من الدقيق والسكر والسمن، وتقدم في المناسبات والشتاء.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">أهمية المطبخ الإماراتي في الثقافة المحلية</h3>
+                        <p class="mb-4">يعكس المطبخ الإماراتي التقليدي طبيعة الحياة قديماً وتأثرها بالبيئة المحيطة:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>البيئة الصحراوية:</strong> اعتماد المطبخ على التمور التي تنمو في الواحات.</li>
+                            <li class="mb-2"><strong>البيئة البحرية:</strong> الاعتماد على الأسماك والمأكولات البحرية في المناطق الساحلية.</li>
+                            <li class="mb-2"><strong>التأثيرات الخارجية:</strong> تأثر المطبخ الإماراتي بالمطابخ الهندية والفارسية والعربية نتيجة التبادل التجاري.</li>
+                            <li class="mb-2"><strong>الضيافة:</strong> تلعب المأكولات دوراً مهماً في الضيافة الإماراتية وإكرام الضيف.</li>
+                            <li class="mb-2"><strong>المناسبات والأعياد:</strong> ارتباط أطباق معينة بمناسبات خاصة مثل رمضان والأعياد.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "values": {
+                title: "القيم الإماراتية",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">القيم الأساسية في المجتمع الإماراتي</h3>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-3">
+                                <strong>الكرم والضيافة:</strong>
+                                <p>تعد الضيافة وإكرام الضيف من أهم القيم في المجتمع الإماراتي، وتظهر في تقديم القهوة العربية والتمر للضيوف، وفي المجالس المفتوحة التي يستقبل فيها الشيوخ والمسؤولون المواطنين.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>احترام الكبير:</strong>
+                                <p>تقدير كبار السن واحترامهم والاستماع لخبراتهم ونصائحهم أحد أهم القيم المتأصلة في المجتمع الإماراتي.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>التسامح والتعايش:</strong>
+                                <p>قيمة أصيلة عززها الشيخ زايد، وأصبحت سمة بارزة في المجتمع الإماراتي الذي يضم جنسيات وثقافات متعددة.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>الشجاعة والنخوة:</strong>
+                                <p>قيم موروثة من البيئة البدوية، وتظهر في الشجاعة والكرم ونصرة المظلوم ومساعدة المحتاج.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>الولاء للوطن والقيادة:</strong>
+                                <p>حب الوطن والولاء لقيادته من القيم المتأصلة في نفوس الإماراتيين، وتظهر في المشاركة الفعالة في المناسبات الوطنية.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">القيم المعاصرة التي تبنتها الدولة</h3>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-3">
+                                <strong>الابتكار والريادة:</strong>
+                                <p>تشجع الدولة على الابتكار والإبداع والريادة في مختلف المجالات، وأطلقت مبادرات عديدة لدعم المبتكرين والمبدعين.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>التميز والجودة:</strong>
+                                <p>السعي للتميز والجودة في مختلف مجالات العمل والخدمات، وتطبيق أعلى المعايير العالمية.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>العمل الجماعي والتعاون:</strong>
+                                <p>تعزيز روح الفريق والتعاون بين مختلف فئات المجتمع لتحقيق رؤية الدولة وأهدافها.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>المساواة وتكافؤ الفرص:</strong>
+                                <p>توفير فرص متكافئة للجميع، خاصة في مجالات التعليم والعمل، وتمكين المرأة ومشاركتها في مختلف المجالات.</p>
+                            </li>
+                            <li class="mb-3">
+                                <strong>المسؤولية المجتمعية:</strong>
+                                <p>تعزيز المسؤولية المجتمعية لدى الأفراد والمؤسسات، والمشاركة في العمل التطوعي وخدمة المجتمع.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">وثيقة القيم وسلوك المواطن الإماراتي</h3>
+                        <p class="mb-4">في عام 2012، أطلقت وزارة التربية والتعليم ومجلس أبوظبي للتعليم "وثيقة القيم وسلوك المواطن الإماراتي" التي تحدد مجموعة من القيم والسلوكيات التي ينبغي أن يتحلى بها المواطن الإماراتي، ومنها:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الولاء والانتماء للوطن والقيادة.</strong></li>
+                            <li class="mb-2"><strong>المحافظة على الهوية الوطنية والتراث الثقافي.</strong></li>
+                            <li class="mb-2"><strong>احترام القانون والنظام.</strong></li>
+                            <li class="mb-2"><strong>التحلي بالأخلاق الحميدة.</strong></li>
+                            <li class="mb-2"><strong>التسامح واحترام الآخر.</strong></li>
+                            <li class="mb-2"><strong>المشاركة المجتمعية الإيجابية.</strong></li>
+                            <li class="mb-2"><strong>احترام البيئة والمحافظة عليها.</strong></li>
+                        </ul>
+                    </div>
+                `
+            },
+            "zayed-day": {
+                title: "يوم زايد للعمل الإنساني",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">تاريخ يوم زايد للعمل الإنساني</h3>
+                        <p class="mb-4">يتم الاحتفال بيوم زايد للعمل الإنساني في 19 رمضان من كل عام، وهو يوافق ذكرى وفاة المغفور له الشيخ زايد بن سلطان آل نهيان طيب الله ثراه الذي توفي في 19 رمضان 1425هـ الموافق 2 نوفمبر 2004م.</p>
+                        <p class="mb-4">تم إعلان هذا اليوم كيوم للعمل الإنساني تخليداً لذكرى الشيخ زايد وإرثه الإنساني الكبير، واعترافاً بدوره البارز في مجال العمل الخيري والإنساني محلياً وعالمياً.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الشيخ زايد والعمل الإنساني</h3>
+                        <p class="mb-4">عُرف الشيخ زايد رحمه الله بحبه للعمل الخيري والإنساني، وكان مثالاً في العطاء وتقديم المساعدات للمحتاجين في مختلف دول العالم بغض النظر عن العرق أو الدين أو اللون.</p>
+                        <p class="mb-4">من أبرز إسهاماته في مجال العمل الإنساني:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>تأسيس صندوق أبوظبي للتنمية عام 1971</strong> لتقديم المساعدات للدول النامية.</li>
+                            <li class="mb-2"><strong>تأسيس هيئة الهلال الأحمر الإماراتي</strong> التي قدمت المساعدات للمتضررين من الكوارث والحروب حول العالم.</li>
+                            <li class="mb-2"><strong>دعم قضايا التعليم والصحة</strong> في العديد من الدول الفقيرة.</li>
+                            <li class="mb-2"><strong>تشييد المساجد والمستشفيات والمدارس</strong> في مختلف أنحاء العالم.</li>
+                            <li class="mb-2"><strong>مساعدة اللاجئين والنازحين</strong> نتيجة الحروب والكوارث.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">أهداف وفعاليات يوم زايد للعمل الإنساني</h3>
+                        <p class="mb-4">تسعى المبادرات والفعاليات المقامة في يوم زايد للعمل الإنساني إلى:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>ترسيخ قيم العطاء والبذل</strong> في المجتمع الإماراتي.</li>
+                            <li class="mb-2"><strong>إبراز دور الإمارات الريادي</strong> في مجال العمل الإنساني.</li>
+                            <li class="mb-2"><strong>تشجيع المؤسسات والأفراد</strong> على المشاركة في الأعمال الخيرية.</li>
+                            <li class="mb-2"><strong>نشر ثقافة التطوع</strong> بين مختلف فئات المجتمع وخاصة الشباب.</li>
+                            <li class="mb-2"><strong>تكريم المتميزين</strong> في مجال العمل الإنساني.</li>
+                        </ul>
+                        <p class="mb-4">تتنوع الفعاليات المقامة في هذا اليوم بين مبادرات خيرية وإنسانية داخل الدولة وخارجها، ومنها:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>حملات التبرع</strong> بالدم والأموال والملابس والطعام.</li>
+                            <li class="mb-2"><strong>توزيع وجبات الإفطار</strong> على المحتاجين خلال شهر رمضان.</li>
+                            <li class="mb-2"><strong>زيارة دور الرعاية</strong> والمستشفيات وإدخال السرور على نزلائها.</li>
+                            <li class="mb-2"><strong>تنظيم محاضرات وندوات</strong> للتعريف بإرث الشيخ زايد الإنساني.</li>
+                            <li class="mb-2"><strong>إطلاق مبادرات تطوعية</strong> لخدمة المجتمع والبيئة.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "emirati": {
+                title: "من أنا؟ أنا إماراتي",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الهوية الإماراتية</h3>
+                        <p class="mb-4">الهوية الإماراتية هي مجموعة الخصائص والقيم والثوابت التي تميز المواطن الإماراتي عن غيره، وتعكس انتماءه لوطنه وثقافته. وتتشكل من عدة عناصر أساسية:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الدين الإسلامي:</strong> أساس الهوية الإماراتية، ومصدر القيم والأخلاق.</li>
+                            <li class="mb-2"><strong>اللغة العربية:</strong> ركن أساسي من أركان الهوية الإماراتية.</li>
+                            <li class="mb-2"><strong>التراث والتقاليد:</strong> العادات والتقاليد الموروثة من الآباء والأجداد.</li>
+                            <li class="mb-2"><strong>التاريخ المشترك:</strong> تاريخ الإمارات وقصة الاتحاد وبناء الدولة.</li>
+                            <li class="mb-2"><strong>الانتماء للوطن:</strong> الشعور بالولاء والانتماء للإمارات وقيادتها.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">سمات المواطن الإماراتي</h3>
+                        <p class="mb-4">يتميز المواطن الإماراتي بعدد من السمات الشخصية التي تعكس هويته وثقافته:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الكرم والضيافة:</strong> إكرام الضيف من السمات المتأصلة في شخصية الإماراتي.</li>
+                            <li class="mb-2"><strong>التسامح واحترام الآخر:</strong> قبول الآخر واحترام الاختلاف والتنوع.</li>
+                            <li class="mb-2"><strong>الطموح والعزيمة:</strong> السعي للتطور والتقدم وعدم الاستسلام للتحديات.</li>
+                            <li class="mb-2"><strong>التمسك بالأصالة والانفتاح على المعاصرة:</strong> المحافظة على الهوية مع الانفتاح على العالم.</li>
+                            <li class="mb-2"><strong>الاعتزاز بالهوية:</strong> الفخر بالانتماء للإمارات وتراثها.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">مسؤوليات المواطن الإماراتي</h3>
+                        <p class="mb-4">تقع على المواطن الإماراتي مسؤوليات عديدة تجاه وطنه ومجتمعه، منها:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الولاء للوطن والقيادة:</strong> المحافظة على أمن واستقرار الوطن.</li>
+                            <li class="mb-2"><strong>المحافظة على الهوية الوطنية:</strong> التمسك بالقيم والتقاليد الأصيلة ونقلها للأجيال القادمة.</li>
+                            <li class="mb-2"><strong>المشاركة في بناء الوطن وتطويره:</strong> من خلال العمل والإنتاج والإبداع.</li>
+                            <li class="mb-2"><strong>تمثيل الوطن بصورة مشرفة:</strong> داخل الدولة وخارجها.</li>
+                            <li class="mb-2"><strong>المشاركة المجتمعية الإيجابية:</strong> العمل التطوعي والمبادرات المجتمعية.</li>
+                            <li class="mb-2"><strong>الاهتمام بالتعليم والتطوير الذاتي:</strong> لمواكبة التطورات العالمية.</li>
+                            <li class="mb-2"><strong>المحافظة على موارد الوطن وممتلكاته:</strong> البيئة والمرافق العامة.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "uae-story": {
+                title: "قصة علي الإمارات",
+                content: `
+                    <div class="p-5 bg-gray-100 dark:bg-gray-700 rounded-lg mb-6 shadow-md">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">قصة علي الإمارات</h3>
+                        <p class="mb-4 italic text-gray-700 dark:text-gray-300">قصة تعليمية للأطفال عن حب الوطن والفخر بتاريخه</p>
+                    </div>
+
+                    <div class="story-content space-y-4 leading-relaxed">
+                        <p>كان علي طفلاً إماراتياً في العاشرة من عمره، يعيش في مدينة أبوظبي الحديثة مع عائلته. في أحد الأيام، طلبت منه معلمته في المدرسة أن يُعِد مشروعاً عن تاريخ دولة الإمارات العربية المتحدة.</p>
+
+                        <p>حار علي في كيفية البدء بالمشروع، فاقترح عليه والده زيارة جده الذي عاش فترة ما قبل الاتحاد، ليحكي له عن الماضي وكيف كانت الحياة قديماً.</p>
+
+                        <p>ذهب علي لزيارة جده في بيته التقليدي المبني على الطراز الإماراتي الأصيل. استقبله الجد بحفاوة وقدم له القهوة العربية والتمر، كما هي عادة الضيافة الإماراتية.</p>
+
+                        <p>جلس علي مع جده في المجلس، وبدأ الجد يحكي له عن حياته قبل اكتشاف النفط، وكيف كانت الحياة بسيطة وصعبة. تحدث عن رحلات الغوص بحثاً عن اللؤلؤ، وكيف كان الرجال يغيبون لشهور في البحر.</p>
+
+                        <p>ثم انتقل للحديث عن الشيخ زايد رحمه الله، وكيف استطاع بحكمته أن يوحد الإمارات السبع في دولة واحدة قوية. وصف الجد كيف كان الشيخ زايد قريباً من الناس، يجلس معهم في المجالس، ويستمع لمشاكلهم، ويحل قضاياهم.</p>
+
+                        <p>أخرج الجد صندوقاً قديماً، وبدأ يُخرج منه صوراً قديمة لدبي وأبوظبي قبل الاتحاد. دهش علي عندما رأى الصور، فلم يكن هناك ناطحات سحاب أو طرق واسعة، بل بيوت بسيطة من الطين والحجارة، وطرق ترابية.</p>
+
+                        <p>قال الجد: "يا علي، الإمارات التي تراها اليوم لم تكن هكذا دائماً. لقد بُنيت بتعب وجهد وحكمة القادة، وتضحيات الآباء والأجداد."</p>
+
+                        <p>ثم أعطى الجد علي علم الإمارات قديماً كان يحتفظ به، وشرح له معاني ألوانه: الأحمر للتضحية، والأخضر للنماء، والأبيض للسلام، والأسود للعزيمة.</p>
+
+                        <p>أخذ علي العلم وعاد إلى المنزل متحمساً لإكمال مشروعه. قضى أياماً في البحث وجمع المعلومات عن وطنه. زار متحف الاتحاد، واطلع على صور ووثائق تاريخية.</p>
+
+                        <p>في يوم عرض المشاريع، قدم علي مشروعه بفخر واعتزاز. تحدث عن تاريخ الإمارات وثقافتها وإنجازاتها. عرض الصور التي أعطاه إياها جده، وشرح كيف تطورت البلاد في فترة قصيرة.</p>
+
+                        <p>نال مشروع علي إعجاب المعلمة وزملائه، وحصل على أعلى الدرجات. لكن الأهم من ذلك، أنه تعلم أن يحب وطنه ويقدر تاريخه، وأن يفخر بكونه إماراتياً.</p>
+
+                        <p>منذ ذلك اليوم، أصبح علي يهتم أكثر بمعرفة تاريخ بلاده وثقافتها. وكان دائماً يردد: "أنا علي، أنا إماراتي، وأفتخر بوطني وقيادتي وهويتي".</p>
+                    </div>
+                `
+            },
+            "history": {
+                title: "رحلة في تاريخ الإمارات",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">عصور ما قبل التاريخ والعصور القديمة</h3>
+                        <p class="mb-4">تشير الأدلة الأثرية إلى وجود استيطان بشري في منطقة الإمارات منذ العصر الحجري، منذ أكثر من 10,000 عام. من أبرز المواقع الأثرية:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>جزيرة أم النار (2500-2000 ق.م):</strong> شهدت حضارة متطورة وأنظمة ري متقدمة.</li>
+                            <li class="mb-2"><strong>موقع هيلي الأثري في العين:</strong> يعود تاريخه إلى العصر البرونزي (3000 ق.م).</li>
+                            <li class="mb-2"><strong>مقابر جبل حفيت:</strong> من أقدم المقابر في المنطقة وتعود إلى عام 3000 ق.م.</li>
+                            <li class="mb-2"><strong>حضارة مجان:</strong> ارتبطت المنطقة بحضارة مجان التي كانت مركزاً للتجارة مع بلاد ما بين النهرين.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">العصر الإسلامي والقرون الوسطى</h3>
+                        <p class="mb-4">دخل الإسلام إلى المنطقة في القرن السابع الميلادي، وشهدت الفترة التالية:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>بناء المساجد والحصون:</strong> مثل مسجد البدية في الفجيرة من أقدم المساجد.</li>
+                            <li class="mb-2"><strong>ازدهار التجارة البحرية:</strong> أصبحت الموانئ على ساحل الخليج العربي مراكز مهمة للتجارة مع الهند والصين وشرق إفريقيا.</li>
+                            <li class="mb-2"><strong>ظهور الإمارات والقبائل:</strong> بدأت تتشكل القبائل والإمارات الصغيرة في المنطقة.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الوجود الأوروبي والقواسم</h3>
+                        <p class="mb-4">في القرنين 18 و19، شهدت المنطقة:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الوجود البرتغالي:</strong> سيطر البرتغاليون على بعض الموانئ في القرن 16.</li>
+                            <li class="mb-2"><strong>صعود القواسم:</strong> أصبحت قبيلة القواسم قوة بحرية مؤثرة في الخليج.</li>
+                            <li class="mb-2"><strong>المعاهدات البريطانية:</strong> وقعت الإمارات المتصالحة معاهدات مع بريطانيا في 1820م، وبدأت تُعرف باسم "ساحل المهادنة" أو "الإمارات المتصالحة".</li>
+                            <li class="mb-2"><strong>معاهدة 1892م:</strong> جعلت الإمارات تحت الحماية البريطانية رسمياً.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">فترة ما قبل النفط</h3>
+                        <p class="mb-4">اعتمد سكان المنطقة على:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الغوص على اللؤلؤ:</strong> كان المصدر الرئيسي للدخل حتى بداية القرن العشرين.</li>
+                            <li class="mb-2"><strong>التجارة البحرية:</strong> كانت الإمارات الساحلية مراكز تجارية مهمة.</li>
+                            <li class="mb-2"><strong>الرعي:</strong> في المناطق الداخلية كان البدو يعتمدون على تربية الإبل والأغنام.</li>
+                            <li class="mb-2"><strong>الزراعة:</strong> في الواحات خاصة في العين والذيد.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">اكتشاف النفط وبداية النهضة</h3>
+                        <p class="mb-4">شهدت هذه المرحلة تحولات كبيرة:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>اكتشاف النفط:</strong> تم اكتشاف النفط في أبوظبي عام 1958، وبدأ التصدير عام 1962.</li>
+                            <li class="mb-2"><strong>تولي الشيخ زايد الحكم:</strong> تولى الشيخ زايد حكم إمارة أبوظبي عام 1966، وبدأ نهضة تنموية شاملة.</li>
+                            <li class="mb-2"><strong>إعلان انسحاب بريطانيا:</strong> أعلنت بريطانيا عام 1968 عزمها الانسحاب من منطقة الخليج بحلول عام 1971.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">قيام الاتحاد والدولة الحديثة</h3>
+                        <p class="mb-4">كانت هذه الفترة بداية مرحلة جديدة:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>جهود الاتحاد:</strong> بذل الشيخ زايد والشيخ راشد جهوداً كبيرة لتوحيد الإمارات.</li>
+                            <li class="mb-2"><strong>اجتماع السديرة:</strong> اجتمع حكام إمارتي أبوظبي ودبي في السديرة عام 1968 واتفقا على العمل معاً.</li>
+                            <li class="mb-2"><strong>إعلان الاتحاد:</strong> أعلن قيام دولة الإمارات العربية المتحدة في 2 ديسمبر 1971، بانضمام 6 إمارات، وانضمت رأس الخيمة في فبراير 1972.</li>
+                            <li class="mb-2"><strong>مرحلة البناء والتنمية:</strong> شهدت الدولة نهضة تنموية شاملة في مختلف المجالات.</li>
+                            <li class="mb-2"><strong>مكانة عالمية:</strong> أصبحت الإمارات نموذجاً للتنمية والتطور في المنطقة، ومركزاً مالياً وتجارياً عالمياً.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "zayed-hearts": {
+                title: "زايد في قلوبنا",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">الشيخ زايد.. القائد المؤسس</h3>
+                        <p class="mb-4">ولد الشيخ زايد بن سلطان آل نهيان رحمه الله في أبوظبي عام 1918، ونشأ في بيئة صحراوية قاسية علمته الصبر والحكمة. تولى حكم إمارة أبوظبي عام 1966، وبدأ مسيرة التطوير والبناء.</p>
+                        <p class="mb-4">كان الشيخ زايد صاحب رؤية ثاقبة استطاع من خلالها توحيد الإمارات السبع في دولة واحدة، وأصبح أول رئيس لدولة الإمارات العربية المتحدة عام 1971.</p>
+                        <p class="mb-4">لقب الشيخ زايد بـ "حكيم العرب" نظراً لحكمته وبُعد نظره، وكان يحظى باحترام وإجلال قادة العالم.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">إنجازات الشيخ زايد</h3>
+                        <p class="mb-4">قاد الشيخ زايد رحمه الله نهضة شاملة في الإمارات، ومن أبرز إنجازاته:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>توحيد الإمارات:</strong> نجح في تحقيق حلم الاتحاد وجمع الإمارات السبع في دولة واحدة عام 1971.</li>
+                            <li class="mb-2"><strong>بناء الإنسان:</strong> اهتم بتطوير التعليم والصحة وتأهيل المواطن الإماراتي.</li>
+                            <li class="mb-2"><strong>تمكين المرأة:</strong> أكد على أهمية دور المرأة في المجتمع ودعم تعليمها ومشاركتها.</li>
+                            <li class="mb-2"><strong>البنية التحتية:</strong> أمر بإنشاء الطرق والمطارات والموانئ والمستشفيات والمدارس.</li>
+                            <li class="mb-2"><strong>الاهتمام بالزراعة:</strong> حول الصحراء القاحلة إلى واحات خضراء رغم قلة المياه.</li>
+                            <li class="mb-2"><strong>العمل الإنساني:</strong> قدم المساعدات للدول والشعوب المحتاجة حول العالم.</li>
+                            <li class="mb-2"><strong>الحفاظ على البيئة:</strong> اهتم بالبيئة والحياة البرية وإنشاء المحميات الطبيعية.</li>
+                            <li class="mb-2"><strong>ترسيخ الوحدة الوطنية:</strong> عزز مفهوم الهوية الوطنية والانتماء للوطن.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">قيم ومبادئ الشيخ زايد</h3>
+                        <p class="mb-4">تميز الشيخ زايد رحمه الله بمجموعة من القيم والمبادئ التي أسس عليها دولة الإمارات:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>العدل والمساواة:</strong> كان حريصاً على تحقيق العدالة بين جميع أفراد المجتمع.</li>
+                            <li class="mb-2"><strong>التسامح واحترام الآخر:</strong> أرسى مبدأ التسامح وقبول الآخر.</li>
+                            <li class="mb-2"><strong>الكرم والعطاء:</strong> عُرف بكرمه وسخائه مع شعبه ومع الشعوب الأخرى.</li>
+                            <li class="mb-2"><strong>الحكمة وسعة الصدر:</strong> تعامل بحكمة مع مختلف القضايا والأزمات.</li>
+                            <li class="mb-2"><strong>التواضع وقرب من الناس:</strong> كان متواضعاً قريباً من شعبه، يستمع لهمومهم ويحل مشاكلهم.</li>
+                            <li class="mb-2"><strong>التطلع للمستقبل:</strong> كان دائماً يفكر في المستقبل ويخطط له.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">زايد في ذاكرة الوطن</h3>
+                        <p class="mb-4">رحل الشيخ زايد عن عالمنا في 2 نوفمبر 2004، لكنه ما زال حياً في قلوب وعقول الإماراتيين والعرب. ومن مظاهر تخليد ذكراه:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>إطلاق اسمه على العديد من المرافق:</strong> الشوارع والميادين والمساجد والمستشفيات والمدارس.</li>
+                            <li class="mb-2"><strong>إنشاء متحف الاتحاد:</strong> الذي يوثق قصة الاتحاد ودور الشيخ زايد فيه.</li>
+                            <li class="mb-2"><strong>إعلان عام 2018 "عام زايد":</strong> بمناسبة مرور 100 عام على ميلاده.</li>
+                            <li class="mb-2"><strong>يوم زايد للعمل الإنساني:</strong> الذي يُحتفل به في 19 رمضان من كل عام.</li>
+                            <li class="mb-2"><strong>إنشاء مؤسسة زايد للأعمال الخيرية والإنسانية:</strong> التي تواصل نهجه في العطاء.</li>
+                            <li class="mb-2"><strong>جامع الشيخ زايد الكبير:</strong> أحد أكبر المساجد في العالم، تخليداً لذكراه.</li>
+                            <li class="mb-2"><strong>نشر فكره وفلسفته:</strong> من خلال الكتب والدراسات والمحاضرات.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            "love-uae": {
+                title: "حب الإمارات",
+                content: `
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">حب الوطن في القلوب</h3>
+                        <p class="mb-4">حب الوطن شعور فطري ينبع من أعماق القلب، ويتجلى في الانتماء والولاء للأرض والقيادة والشعب. وحب الإمارات ليس مجرد شعور، بل هو سلوك وممارسة يومية تتجلى في احترام القانون والمشاركة في بناء الوطن والدفاع عنه والعمل على رفعته.</p>
+                        <p class="mb-4">يتميز المواطن الإماراتي بحبه العميق لوطنه وقيادته، وهذا الحب متأصل في نفوس الإماراتيين منذ الصغر، ويتعزز من خلال التربية والتعليم والمناسبات الوطنية.</p>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">مظاهر حب الوطن</h3>
+                        <p class="mb-4">يتجلى حب الوطن في العديد من المظاهر والسلوكيات، منها:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>الاعتزاز بالهوية الوطنية:</strong> التمسك باللغة العربية والتراث والتقاليد الإماراتية الأصيلة.</li>
+                            <li class="mb-2"><strong>احترام الرموز الوطنية:</strong> العلم والنشيد الوطني والقيادة وكل ما يمثل الوطن.</li>
+                            <li class="mb-2"><strong>المشاركة في المناسبات الوطنية:</strong> الاحتفال باليوم الوطني ويوم العلم ويوم الشهيد وغيرها.</li>
+                            <li class="mb-2"><strong>الإخلاص في العمل:</strong> بذل الجهد والتفاني في العمل لخدمة الوطن وتطويره.</li>
+                            <li class="mb-2"><strong>التضحية من أجل الوطن:</strong> الاستعداد للدفاع عن الوطن وحمايته.</li>
+                            <li class="mb-2"><strong>الالتزام بالقوانين:</strong> احترام قوانين الدولة والنظام العام.</li>
+                            <li class="mb-2"><strong>المحافظة على المرافق العامة:</strong> حماية ممتلكات الوطن والمحافظة عليها.</li>
+                            <li class="mb-2"><strong>التطوع والمبادرات المجتمعية:</strong> المشاركة الفعالة في خدمة المجتمع وتنميته.</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">كلمات من القلب عن الإمارات</h3>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg shadow-md">
+                            <p class="mb-2 italic">"الإمارات ليست مجرد وطن نعيش فيه، بل هي وطن يعيش فينا، في أفكارنا وتطلعاتنا وأحلامنا."</p>
+                            <p class="text-left">- صاحب السمو الشيخ محمد بن راشد آل مكتوم</p>
+                        </div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mt-4 shadow-md">
+                            <p class="mb-2 italic">"إن حب الوطن ليس بالكلام، بل بالعمل والإنتاج والمساهمة في بنائه وتطويره."</p>
+                            <p class="text-left">- من أقوال الشيخ زايد بن سلطان آل نهيان</p>
+                        </div>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mt-4 shadow-md">
+                            <p class="mb-2 italic">"وطني الإمارات وطن السعادة والأمن والأمان، وطن العز والفخر، وطن الإنجازات والطموحات."</p>
+                            <p class="text-left">- من أقوال المواطنين</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-uae-green dark:text-uae-white">بناء المستقبل.. مسؤولية الجميع</h3>
+                        <p class="mb-4">إن حب الوطن يتطلب العمل على بناء مستقبله، والمشاركة في تحقيق رؤيته وأهدافه. وتؤمن دولة الإمارات بأن بناء المستقبل مسؤولية مشتركة بين الحكومة والمواطنين:</p>
+                        <ul class="list-disc pr-6 mb-4">
+                            <li class="mb-2"><strong>رؤية الإمارات 2021:</strong> التي تهدف إلى جعل الإمارات من أفضل دول العالم.</li>
+                            <li class="mb-2"><strong>مئوية الإمارات 2071:</strong> خطة طويلة المدى للأجيال القادمة لضمان مستقبل أفضل ورفاهية أكبر.</li>
+                            <li class="mb-2"><strong>استراتيجية الإمارات للتنمية الخضراء:</strong> للمحافظة على البيئة وتحقيق التنمية المستدامة.</li>
+                            <li class="mb-2"><strong>الاستثمار في الشباب:</strong> تأهيل الشباب وتمكينهم ليكونوا قادة المستقبل.</li>
+                            <li class="mb-2"><strong>تشجيع الابتكار:</strong> دعم المبتكرين والمبدعين في مختلف المجالات.</li>
+                        </ul>
+                        <p class="mb-4">ويبقى حب الإمارات هو الدافع الأساسي لتحقيق هذه الرؤى والأهداف، والعمل على جعل الإمارات دائماً في الصدارة والريادة.</p>
+                    </div>
+                `
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // تفعيل قائمة الموبايل
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            menuToggle.addEventListener('click', function () {
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // إغلاق القائمة عند الضغط على أي رابط
+            const navLinks = document.querySelectorAll('#mobileMenu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // تفعيل بطاقات الأقسام
+            const sectionCards = document.querySelectorAll('.section-card');
+            const contentSection = document.getElementById('content-section');
+            const sectionsSection = document.getElementById('sections');
+            const sectionContent = document.getElementById('section-content');
+            const backButton = document.getElementById('backButton');
+
+            sectionCards.forEach(card => {
+                card.addEventListener('click', function () {
+                    const sectionId = this.getAttribute('data-section');
+                    const section = sectionsContent[sectionId];
+
+                    if (section) {
+                        sectionContent.innerHTML = `
+                            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-center text-uae-green dark:text-uae-white">${section.title}</h2>
+                            ${section.content}
+                        `;
+                        
+                        sectionsSection.classList.add('hidden');
+                        contentSection.classList.remove('hidden');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            backButton.addEventListener('click', function () {
+                contentSection.classList.add('hidden');
+                sectionsSection.classList.remove('hidden');
+            });
+
+            // إضافة تأثيرات ظهور القسم عند التمرير
+            function showSections() {
+                const elements = document.querySelectorAll('.section-animation');
+                elements.forEach(element => {
+                    if (isElementInViewport(element)) {
+                        element.classList.remove('hidden-section');
+                    }
+                });
+            }
+
+            function isElementInViewport(el) {
+                const rect = el.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.bottom >= 0
+                );
+            }
+
+            // تحميل الصفحة
+            showSections();
+            window.addEventListener('scroll', showSections);
+        });
+    </script>
+</body>
+
+</html>
